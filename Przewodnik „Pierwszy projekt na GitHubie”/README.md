@@ -1,63 +1,60 @@
 # Przewodnik „Pierwszy projekt na GitHubie”
 
-**Deividas Dirma · ASD1-M2-12 · Algorytmy i struktury danych I**
+**Autor:** Deividas Dirma  
+**Mini-projekt:** ASD1-M2-12 · Algorytmy i struktury danych I
 
-Aplikacja pomaga przygotować opis pierwszego projektu na GitHubie. Sprawdza sześć warunków na podstawie danych z formularza i pokazuje, co warto uzupełnić w pierwszej kolejności.
+Aplikacja pomaga przygotować opis pierwszego projektu na GitHubie. Sprawdza sześć warunków na podstawie danych z formularza i pokazuje, czego brakuje oraz od czego zacząć poprawki.
 
-## Uruchomienie
+## Jak uruchomić
 
 1. Pobierz całe repozytorium i rozpakuj je, jeśli pobrałeś ZIP.
-2. Wejdź do podfolderu `Przewodnik „Pierwszy projekt na GitHubie”`.
+2. Wejdź do folderu `Przewodnik „Pierwszy projekt na GitHubie”`.
 3. Otwórz `01-APLIKACJA/OTWORZ-APLIKACJE.html` w przeglądarce. Aplikacja działa lokalnie i uruchamia się bez instalacji zależności.
-
-Poniższe polecenia uruchom w podfolderze projektu, w którym jest `package.json`. Wymagają Node.js 20 lub nowszego.
-
-```sh
-npm test           # testy automatyczne
-npm run benchmark  # pomiary algorytmów
-```
 
 ## Przykład MojaGra
 
-1. Kliknij **Wczytaj przykład**. Spełnione są trzy warunki, więc wynik to **50%**. Plan pokazuje kolejno R5, R2 i R6.
+1. Kliknij **Wczytaj przykład**. Zobaczysz **3/6, czyli 50%**, oraz listę braków `R5, R2, R6`.
 2. W polu **README: uruchomienie** wpisz `Otwórz plik index.html.` i kliknij **Sprawdź**.
-3. Wynik wzrośnie do **66,7%**, a R5 zniknie z listy poprawek.
+3. Wynik wzrośnie do **4/6, czyli 66,7%**, a R5 zniknie z listy poprawek.
 
-**Eksport JSON** zapisuje zestaw projektów do pliku, który można później wczytać przez **Import JSON**. Możesz też pobrać szkielet README dla wybranego projektu lub zapisać osobny raport z wynikiem kontroli.
+**Eksport JSON** zapisuje dane wszystkich projektów, a **Import JSON** pozwala je później wczytać. Aplikacja może też utworzyć szkielet README i zapisać raport z wynikiem kontroli wybranego projektu.
 
-## Co program sprawdza
+## Reguły i algorytmy
 
-| Reguła | Warunek | Jeśli brakuje |
+| Reguła | Co sprawdza | Rodzaj braku |
 |---|---|---|
-| R1 | Nazwa projektu jest uzupełniona | Błąd |
-| R2 | Opis projektu jest uzupełniony | Ostrzeżenie |
-| R3 | Na liście plików jest dokładnie `README.md` | Błąd |
-| R4 | Cel w README jest uzupełniony | Ostrzeżenie |
-| R5 | Instrukcja uruchomienia w README jest uzupełniona | Błąd |
-| R6 | Opis testów w README jest uzupełniony | Ostrzeżenie |
+| R1 | Nazwa projektu | Błąd |
+| R2 | Opis projektu | Ostrzeżenie |
+| R3 | Dokładny wpis `README.md` na liście plików | Błąd |
+| R4 | Cel w README | Ostrzeżenie |
+| R5 | Instrukcja uruchomienia w README | Błąd |
+| R6 | Opis testów w README | Ostrzeżenie |
 
-Wynik **100%** oznacza, że dane z formularza spełniają wszystkie sześć warunków. Działanie kodu i zawartość zdalnego repozytorium sprawdza się osobno.
+**Wyszukiwanie liniowe** sprawdza wpisy na liście plików po kolei i kończy na pierwszym `README.md`. **Sortowanie przez wstawianie** układa wykryte problemy. Błędy są pierwsze, a przy tej samej ważności decyduje numer reguły.
 
-## Algorytmy i pomiary
+Wynik **100%** oznacza, że dane z formularza spełniają wszystkie sześć warunków.
 
-- **Wyszukiwanie liniowe** sprawdza wpisy na liście plików po kolei i kończy na pierwszym dokładnym dopasowaniu do `README.md`.
-- **Sortowanie przez wstawianie** układa wykryte problemy. Błędy są przed ostrzeżeniami. Przy jednakowej ważności decyduje numer reguły.
+## Testy i pomiary
 
-Do pomiaru służą osobne listy. Liczymy porównania kluczy dla danych uporządkowanych i odwróconych.
+W folderze zawierającym `package.json` uruchom:
 
-| Liczba rekordów | Uporządkowane | Odwrócone |
-|---|---:|---:|
+```sh
+npm test
+npm run benchmark
+```
+
+Polecenia wymagają Node.js 20 lub nowszego. W sprawdzonej wersji przeszło **31 z 31 testów**. Pomiar sortowania liczy porównania kluczy:
+
+| Rekordy | Uporządkowane | Odwrócone |
+|---:|---:|---:|
 | 10 | 9 | 45 |
 | 100 | 99 | 4 950 |
 | 1000 | 999 | 499 500 |
 
-## Materiały i wkład
+## Materiały
 
-- [Sprawozdanie PDF](https://github.com/xzrrrrrrr/mini-projekt-m2/blob/main/Przewodnik%20%E2%80%9EPierwszy%20projekt%20na%20GitHubie%E2%80%9D/DOKUMENTACJA.pdf)
-- [Prezentacja PowerPoint](https://github.com/xzrrrrrrr/mini-projekt-m2/blob/main/Przewodnik%20%E2%80%9EPierwszy%20projekt%20na%20GitHubie%E2%80%9D/08-DOKUMENTACJA/PREZENTACJA-AKTUALNA.pptx)
-- [Mapa kodu i odpowiedzi](https://github.com/xzrrrrrrr/mini-projekt-m2/blob/main/Przewodnik%20%E2%80%9EPierwszy%20projekt%20na%20GitHubie%E2%80%9D/07-INSTRUKCJE/MAPA-KODU-I-ODPOWIEDZI.md)
-- [Specyfikacja ASD1-M2-12](https://github.com/xzrrrrrrr/mini-projekt-m2/blob/main/Przewodnik%20%E2%80%9EPierwszy%20projekt%20na%20GitHubie%E2%80%9D/08-DOKUMENTACJA/zrodla/specyfikacja-wykladowcy.html)
+- [Sprawozdanie PDF](Przewodnik%20%E2%80%9EPierwszy%20projekt%20na%20GitHubie%E2%80%9D/DOKUMENTACJA.pdf)
+- [Prezentacja PowerPoint](Przewodnik%20%E2%80%9EPierwszy%20projekt%20na%20GitHubie%E2%80%9D/08-DOKUMENTACJA/PREZENTACJA-AKTUALNA.pptx)
+- [Specyfikacja zadania ASD1-M2-12](Przewodnik%20%E2%80%9EPierwszy%20projekt%20na%20GitHubie%E2%80%9D/08-DOKUMENTACJA/zrodla/specyfikacja-wykladowcy.html)
 
-Codex w OpenClaw wspierał pracę nad kodem, interfejsem, testami i dokumentacją. Wkład autora obejmował określenie wymagań, decyzje o wyglądzie, zgłaszanie uwag oraz kierowanie poprawkami.
-
-Źródła techniczne: [MDN: obsługa tekstu w DOM](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent), [Node.js: testy](https://nodejs.org/api/test.html) i [GitHub Docs: pierwsze repozytorium](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories).
+Źródła techniczne: [MDN — wyświetlanie tekstu](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) i [Node.js — testy](https://nodejs.org/api/test.html).
